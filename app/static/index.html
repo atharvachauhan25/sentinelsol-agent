@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelSol — Autonomous Solana Long-Tail Intelligence Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>SentinelSol</h1>
+            <span class="badge badge-obsidian">SOLANA LONG-TAIL AGENT</span>
+          </div>
+          <p class="brand-subtitle">
+            Autonomous liquidity anomaly detection &amp; live SPL/Token-2022 authority verification
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="status-pill" id="scanner-status-pill" title="Autonomous Scanner Status">
+          <span class="pulse-wrap" aria-hidden="true">
+            <span class="pulse-ping" id="scanner-pulse-ping"></span>
+            <span class="pulse-dot" id="scanner-pulse-dot"></span>
+          </span>
+          <span id="scanner-status-text">Initializing...</span>
+        </div>
+
+        <div class="meta-chip" id="mode-chip">MODE: --</div>
+        <div class="meta-chip" id="rpc-chip">RPC: --</div>
+
+        <button type="button" class="btn-primary" id="run-scan-btn">
+          <span class="btn-spinner" id="scan-spinner" hidden></span>
+          <span id="run-scan-label">Run Scan Now</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="bento-grid" aria-label="Agent Telemetry">
+      <article class="bento-card bento-total">
+        <div class="bento-label">GROUNDED BRIEFS</div>
+        <div class="bento-value" id="stat-total">0</div>
+        <div class="bento-sub" id="stat-last-scan">Awaiting first scan cycle</div>
+      </article>
+
+      <article class="bento-card bento-wash">
+        <div class="bento-label">WASH_VOLUME_RISK</div>
+        <div class="bento-value text-rose" id="stat-wash">0</div>
+        <div class="bento-sub">Young pools, Vol &ge; 5x Reserve</div>
+      </article>
+
+      <article class="bento-card bento-thin">
+        <div class="bento-label">THIN_LIQUIDITY_TRAP</div>
+        <div class="bento-value text-amber" id="stat-thin">0</div>
+        <div class="bento-sub">Reserve &lt; $25k &amp; &ge; 50% 24h swing</div>
+      </article>
+
+      <article class="bento-card bento-control">
+        <div class="bento-label">CONTROL_RISK</div>
+        <div class="bento-value text-violet" id="stat-control">0</div>
+        <div class="bento-sub">Active Mint / Freeze Authority</div>
+      </article>
+
+      <article class="bento-card bento-verified">
+        <div class="bento-label">VERIFIED_MOMENTUM</div>
+        <div class="bento-value text-emerald" id="stat-verified">0</div>
+        <div class="bento-sub">Mature, Deep &amp; Authorities Revoked</div>
+      </article>
+    </section>
+
+    <section class="controls-bar" aria-label="Feed Filters">
+      <div class="filter-pills" role="tablist" aria-label="Signal classification filters">
+        <button type="button" class="filter-pill active" data-signal="">All Signals</button>
+        <button type="button" class="filter-pill" data-signal="WASH_VOLUME_RISK">Wash Volume</button>
+        <button type="button" class="filter-pill" data-signal="THIN_LIQUIDITY_TRAP">Thin Liquidity</button>
+        <button type="button" class="filter-pill" data-signal="CONTROL_RISK">Control Risk</button>
+        <button type="button" class="filter-pill" data-signal="VERIFIED_MOMENTUM">Verified Momentum</button>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Filter by token symbol, pool, or mint address..."
+          maxlength="100"
+          aria-label="Filter intelligence briefs"
+        />
+        <span class="refresh-note" id="refresh-note">Auto-refresh 15s</span>
+      </div>
+    </section>
+
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <main>
+      <div id="feed-container" class="feed-list" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-title">No matching intelligence briefs</div>
+        <p class="empty-desc">
+          Trigger an immediate autonomous scan or adjust your signal filter to inspect live Solana pools.
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <span>SentinelSol &middot; Long Tail Hackathon (AI Agents Track)</span>
+        <span class="sep">&bull;</span>
+        <span>Strictly grounded in live fetched telemetry (zero fabricated stats)</span>
+      </div>
+      <div class="footer-attribution">
+        <a
+          href="https://www.coingecko.com/en/api/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="attr-link"
+        >Powered by CoinGecko API</a>
+        <span class="sep">&bull;</span>
+        <a
+          href="https://www.geckoterminal.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="attr-link"
+        >On-chain data provided by GeckoTerminal</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
