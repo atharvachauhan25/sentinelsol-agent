@@ -91,3 +91,17 @@ For every prioritized pool candidate, SentinelSol performs read-only JSON-RPC 2.
    - Fetches live circulating token supply (`uiAmountString`) and decimals directly from the Solana cluster.
 
 Pools with active mint/freeze authorities or high-risk Token-2022 extensions are classified as `CONTROL_RISK`, whereas mature, deep-liquidity pools with RPC-verified revoked authorities qualify for `VERIFIED_MOMENTUM`.
+
+---
+
+## Screenshots
+
+### 1. Autonomous Agent Feed & Telemetry
+![SentinelSol Agent Feed](docs/screenshots/01-agent-feed-telemetry.png)
+
+### 2. Grounded Wash-Volume Anomaly Briefs
+![SentinelSol Wash Volume Briefs](docs/screenshots/02-wash-volume-briefs.png)
+
+### 3. Thin-Liquidity Traps & CoinGecko Attribution
+![SentinelSol Thin Liquidity and Attribution](docs/screenshots/03-thin-liquidity-attribution.png)
+
